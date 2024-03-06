@@ -30,6 +30,6 @@ This example uses `jq` to filter the torrent listings _and_ the files in that to
 
 ```shell
 torbox list --json \
-| jq '.data |= map(select(.name | contains("FOO"))) | .data[0].files |= map(select(.name | contains("BAR")))' \
+| jq '.data |= map(select(.name | contains("FOO"))) | .data[].files |= map(select(.name | contains("BAR")))' \
 | torbox download
 ```
