@@ -5,11 +5,11 @@ _torbox_ is designed with minimalism and orthogonality in mind. As such, you are
 #### Downloading a torrent by the name _FOO_
 
 ```shell
-torbox list --json | jq '.data = [.data[] | select(.name == "FOO")]' | torbox download
+torbox list --json | jq '.data |= map(select(.name == "FOO"))' | torbox download
 ```
 
 #### Downloading a torrent whose name contains _FOO_
 
 ```shell
-torbox list --json | jq '.data = [.data[] | select(.name | contains("FOO"))]' | torbox download
+torbox list --json | jq '.data |= map(select(.name | contains("FOO")))' | torbox download
 ```
